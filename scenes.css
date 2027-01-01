@@ -1,0 +1,815 @@
+/* ============================================
+   Scenes: small app windows that act out the text beside them.
+   Used on every page that explains something.
+   ============================================ */
+
+/* app windows */
+.tg-stage {
+  font-family: var(--font-brand);
+  font-variant-numeric: slashed-zero;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.tg-win {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+.tg-bar {
+  padding: 16px 20px;
+  background: hsl(358 77% 97%);
+}
+
+.tg-row,
+.tg-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.tg-line {
+  justify-content: space-between;
+}
+
+.tg-line b {
+  font-size: var(--text-xl);
+}
+
+.tg-due {
+  color: var(--primary-ink);
+}
+
+.tg-row i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: hsl(358 77% 94%);
+  color: var(--primary-ink);
+  font-style: normal;
+}
+
+.tg-row span {
+  flex: 1;
+  min-width: 0;
+}
+
+.tg-stage small {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-light);
+}
+
+.tg-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: var(--primary-ink);
+  color: var(--white);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.tg-ok {
+  color: hsl(150 60% 26%);
+  font-size: var(--text-sm);
+}
+
+/* 1. spreadsheet becomes members */
+.tg-sheet {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  width: 78%;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transform: rotate(-4deg);
+}
+
+.tg-sheet > * {
+  padding: 12px 14px;
+  border: solid var(--border);
+  border-width: 0 1px 1px 0;
+}
+
+.tg-sheet b {
+  background: hsl(150 50% 30%);
+  color: var(--white);
+}
+
+.tg-over {
+  width: 84%;
+  margin: -56px 0 0 auto;
+}
+
+/* 2. reminder */
+.tg-bubble {
+  position: relative;
+  width: 78%;
+  margin: 18px 0 0 auto;
+  padding: 16px 20px;
+  border-radius: 18px 18px 4px 18px;
+  background: hsl(142 60% 90%);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.45;
+  color: hsl(150 50% 14%);
+}
+
+.tg-bubble small {
+  font-weight: 700;
+  color: hsl(150 60% 24%);
+}
+
+.tg-cursor {
+  position: absolute;
+  top: 92px;
+  right: 24px;
+  width: 32px;
+  fill: var(--white);
+  stroke: var(--dark);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+/* 3. payment and invoice */
+.tg-pay {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+}
+
+/* clear of the tilted invoice beside it */
+.tg-pay .tg-line {
+  padding-right: 40px;
+}
+
+.tg-saved {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: hsl(150 50% 30%);
+  color: var(--white);
+}
+
+.tg-saved svg {
+  width: 26px;
+  fill: var(--white);
+  stroke: hsl(150 50% 30%);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tg-saved circle {
+  stroke: none;
+}
+
+.tg-invoice {
+  position: relative;
+  margin-left: -20px;
+  padding: 22px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+  font-size: var(--text-sm);
+  transform: rotate(3deg);
+}
+
+.tg-invoice strong {
+  font-size: var(--text-xl);
+  color: var(--primary-ink);
+}
+
+.tg-invoice hr {
+  width: 60%;
+  height: 7px;
+  margin: 12px 0 0;
+  border: 0;
+  border-radius: 9px;
+  background: var(--border);
+  opacity: 1;
+}
+
+.tg-invoice p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.tg-invoice .tg-pill {
+  display: block;
+  width: fit-content;
+  margin: 20px 0 0 auto;
+  border-radius: var(--radius-sm);
+}
+
+/* 4. access switches */
+.tg-switch {
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  background: hsl(222 16% 60%);
+  overflow: hidden;
+}
+
+.tg-switch.on::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--primary-ink);
+}
+
+.tg-switch::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.tg-switch.on::after {
+  transform: translateX(22px);
+}
+
+/* 5. fingerprint */
+.tg-touch {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 148px;
+  height: 148px;
+  margin: 0 0 -40px 8px;
+  border-radius: 50%;
+  background: var(--primary-ink);
+  box-shadow: var(--shadow-primary);
+}
+
+.tg-touch svg {
+  width: 84px;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.tg-touch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--primary-ink);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.tg-live {
+  width: 88%;
+  margin-left: auto;
+}
+
+.tg-live .tg-bar {
+  padding-left: 110px;
+}
+
+/* 6. sessions */
+.tg-sessions {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  padding: 24px 20px;
+}
+
+.tg-sessions i {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid hsl(358 60% 84%);
+}
+
+.tg-sessions .used::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: var(--primary-ink);
+}
+
+/* small scenes that stand where icons used to */
+.tg-minis {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 48px 28px;
+}
+
+.tg-minis :is(h3, h4) {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin: 28px 0 8px;
+}
+
+.tg-minis p {
+  margin: 0;
+  color: var(--text-light);
+}
+
+.tg-mini {
+  display: grid;
+  align-items: center;
+  height: 210px;
+  font-size: var(--text-sm);
+}
+
+.tg-mini .tg-win {
+  box-shadow: var(--shadow-lg);
+}
+
+.tg-mini :is(.tg-bar, .tg-row) {
+  padding: 11px 14px;
+}
+
+.tg-mini .tg-row b {
+  white-space: nowrap;
+}
+
+.tg-tick {
+  flex: none;
+  width: 22px;
+  fill: hsl(150 50% 30%);
+  stroke: var(--white);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tg-tick circle {
+  stroke: none;
+}
+
+.tg-mini .tg-saved {
+  margin: 8px 10px 10px;
+  padding: 8px 12px;
+}
+
+.tg-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 16px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.tg-week i {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-style: normal;
+  color: var(--text-light);
+}
+
+.tg-week .used {
+  color: var(--white);
+}
+
+.tg-week .used::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--primary-ink);
+}
+
+.tg-gantt {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.tg-gantt i {
+  width: var(--w);
+  height: 12px;
+  margin-left: var(--l);
+  border-radius: 9px;
+  background: var(--primary-ink);
+  transform-origin: 0 50%;
+}
+
+.tg-chat .tg-bubble {
+  width: 88%;
+  margin: 0 0 0 auto;
+  padding: 12px 16px;
+}
+
+.tg-chat .tg-bubble + .tg-bubble {
+  margin-top: 12px;
+}
+
+.tg-chat .tg-reply {
+  width: fit-content;
+  max-width: 88%;
+  margin-left: 0;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--white);
+  color: var(--dark);
+}
+
+.tg-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 14px;
+}
+
+.tg-board i {
+  display: block;
+  height: 30px;
+  margin-top: 10px;
+  border-radius: var(--radius-sm);
+  background: hsl(222 32% 91%);
+}
+
+.tg-board .tg-moved {
+  position: relative;
+  background: var(--primary-ink);
+}
+
+.tg-versions {
+  display: grid;
+}
+
+.tg-versions .tg-win {
+  grid-area: 1 / 1;
+  width: 72%;
+  height: 142px;
+  margin: calc(var(--i) * 26px) 0 0 calc(var(--i) * 14%);
+}
+
+.tg-versions u {
+  display: block;
+  width: 70%;
+  height: 9px;
+  margin: 13px 14px 0;
+  border-radius: 9px;
+  background: var(--border);
+}
+
+.tg-versions u + u {
+  width: 45%;
+}
+
+.tg-versions .tg-pill {
+  display: inline-block;
+  margin: 12px 14px;
+  padding: 4px 12px;
+}
+
+/* services: sides swap down the page */
+.service-detail .tg-stage {
+  max-width: 560px;
+}
+
+@media (min-width: 992px) {
+  .service-detail:nth-child(even) .row {
+    flex-direction: row-reverse;
+  }
+
+  .service-detail:nth-child(even) .offset-lg-1 {
+    margin-left: 0;
+    margin-right: 8.3333%;
+  }
+}
+
+.tg-no {
+  color: var(--primary-ink);
+  font-size: var(--text-sm);
+}
+
+/* a bill, read from a photo */
+.tg-paper {
+  position: relative;
+  width: 52%;
+  padding: 20px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  transform: rotate(-4deg);
+}
+
+.tg-paper u {
+  display: block;
+  width: 80%;
+  height: 7px;
+  margin-top: 12px;
+  border-radius: 9px;
+  background: var(--border);
+}
+
+.tg-paper mark {
+  position: relative;
+  z-index: 0;
+  display: table;
+  margin: 10px 0 0 -6px;
+  padding: 2px 6px;
+  background: none;
+  color: var(--dark);
+  font-size: var(--text-sm);
+}
+
+.tg-paper mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--primary-soft);
+  transform-origin: 0 50%;
+}
+
+.tg-read {
+  width: 66%;
+  margin-top: -150px;
+}
+
+/* one site, two screens */
+.tg-devices {
+  position: relative;
+  padding: 0 8% 48px 0;
+}
+
+.tg-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.tg-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: hsl(358 60% 84%);
+}
+
+.tg-site {
+  padding: 26px 22px;
+  font-family: var(--font-body);
+}
+
+.tg-site strong {
+  display: block;
+  margin-bottom: 14px;
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.tg-site .tg-pill {
+  display: inline-block;
+}
+
+.tg-site div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.tg-site div i {
+  height: 84px;
+  border-radius: var(--radius-sm);
+  background: hsl(26 80% 90%);
+}
+
+.tg-handset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 158px;
+  padding: 7px;
+  border-radius: 28px;
+  background: var(--dark);
+  box-shadow: var(--shadow-xl);
+}
+
+.tg-handset .tg-site {
+  padding: 26px 14px 16px;
+  border-radius: 22px;
+  background: var(--white);
+}
+
+.tg-handset .tg-pill {
+  padding: 6px 12px;
+}
+
+.tg-handset strong {
+  font-size: var(--text-lg);
+}
+
+.tg-handset .tg-site div {
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tg-handset .tg-site div i {
+  height: 44px;
+}
+
+/* plans and moves, as labelled cards */
+.tg-board :is(i, s) {
+  display: block;
+}
+
+.tg-plan i,
+.tg-shift :is(i, s) {
+  display: grid;
+  align-items: center;
+  height: auto;
+  min-height: 34px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-style: normal;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.tg-plan {
+  gap: 12px;
+  align-items: start;
+}
+
+.tg-plan i {
+  min-height: 56px;
+}
+
+.tg-board .on {
+  background: var(--primary-ink);
+  color: var(--white);
+}
+
+.tg-shift {
+  grid-template-columns: repeat(2, 1fr);
+  padding: 10px 14px 12px;
+}
+
+.tg-shift :is(i, s) {
+  min-height: 28px;
+  margin-top: 6px;
+  padding: 3px 10px;
+}
+
+.tg-shift s {
+  border: 1.5px dashed hsl(222 24% 78%);
+}
+
+/* case study picture area */
+.case-scene {
+  display: grid;
+  place-items: center;
+  height: 220px;
+  background:
+    radial-gradient(circle 300px at 90% 0, hsl(358 100% 65.7% / 0.2), hsl(358 100% 65.7% / 0.1) 45%, hsl(358 100% 65.7% / 0.03) 75%, hsl(358 100% 65.7% / 0)),
+    radial-gradient(circle 300px at 5% 100%, hsl(26 100% 74% / 0.3), hsl(26 100% 74% / 0.15) 45%, hsl(26 100% 74% / 0.04) 75%, hsl(26 100% 74% / 0)),
+    var(--bg-alt);
+}
+
+.case-scene .tg-stage {
+  width: min(300px, 84%);
+}
+
+.case-detail .case-scene {
+  height: 100%;
+  min-height: 300px;
+}
+
+@media (max-width: 991px) {
+  .tg-minis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .tg-minis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tg-stage.tg-mini {
+    max-width: 320px;
+  }
+
+  .tg-handset {
+    width: 126px;
+  }
+
+  .tg-site strong {
+    font-size: var(--text-lg);
+  }
+
+  .tg-handset .tg-site {
+    padding: 20px 8px 12px;
+  }
+}
+
+@media (max-width: 575px) {
+  .tg-row,
+  .tg-line,
+  .tg-bar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+/* Motion: transform and opacity only. Held at the first frame until the script adds .play. */
+@media (prefers-reduced-motion: no-preference) {
+  .ready [data-play] *,
+  .ready [data-play] *::before,
+  .ready [data-play] *::after {
+    animation-play-state: paused;
+  }
+
+  .ready .play *,
+  .ready .play *::before,
+  .ready .play *::after {
+    animation-play-state: running;
+  }
+
+  .ready .tg-copy > * { animation: tg-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .ready .tg-copy > p { animation-delay: 0.15s; }
+  .ready .tg-win { animation: tg-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .ready .tg-row { animation: tg-slide 0.4s var(--ease) var(--d, 0s) both; }
+  .ready .tg-sheet { animation: tg-sheet 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .ready .tg-over { animation-delay: 0.45s; }
+  .ready .tg-cursor { animation: tg-cursor 1.9s var(--ease) 0.5s both; }
+  .ready .tg-press { animation: tg-press 0.2s var(--ease) 1.45s both; }
+  .ready .tg-bubble { transform-origin: 100% 100%; animation: tg-pop 0.45s cubic-bezier(0.3, 1.5, 0.6, 1) 1.65s both; }
+  .ready .tg-saved { animation: tg-rise 0.35s var(--ease) 0.9s both; }
+  .ready .tg-saved svg { animation: tg-pop 0.4s cubic-bezier(0.3, 1.5, 0.6, 1) 1.05s both; }
+  .ready .tg-invoice { animation: tg-invoice 0.55s cubic-bezier(0.3, 1.3, 0.6, 1) 1.35s both; }
+  .ready .tg-switch.on::before { animation: tg-fade 0.25s var(--ease) var(--d) both; }
+  .ready .tg-switch.on::after { animation: tg-knob 0.25s var(--ease) var(--d) both; }
+  .ready .tg-touch { animation: tg-touch 0.3s var(--ease) 1.05s both; }
+  .ready .tg-touch::after { animation: tg-ring 0.7s ease-out 1.2s both; }
+  .ready .tg-sessions .used::after { animation: tg-pop 0.35s cubic-bezier(0.3, 1.5, 0.6, 1) var(--d) both; }
+
+  .ready .tg-tick { animation: tg-pop 0.35s cubic-bezier(0.3, 1.5, 0.6, 1) calc(var(--d, 0.6s) + 0.25s) both; }
+  .ready .tg-paper { animation: tg-sheet 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .ready .tg-paper mark::before { animation: tg-grow 0.3s var(--ease) var(--d) both; }
+  .ready .tg-handset { animation: tg-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both; }
+  .ready .tg-fail .tg-saved { animation-delay: 1.4s; }
+  .ready .tg-plan i { animation: tg-rise 0.4s var(--ease) var(--d) both; }
+  .ready .tg-shift i { animation: tg-move 0.6s var(--ease) var(--d) both; }
+  .ready .tg-week .used::before { animation: tg-pop 0.35s cubic-bezier(0.3, 1.5, 0.6, 1) var(--d) both; }
+  .ready .tg-gantt i { animation: tg-grow 0.5s var(--ease) var(--d) both; }
+  .ready .tg-moved { animation: tg-move 0.7s var(--ease) 0.9s both; }
+  .ready .tg-versions .tg-win { animation-delay: calc(var(--i) * 0.45s); }
+  .ready .tg-chat .tg-bubble { animation-delay: 0.2s; }
+  .ready .tg-chat .tg-bubble + .tg-bubble { animation-delay: 1s; }
+  .ready .tg-chat .tg-reply { transform-origin: 0 100%; }
+}
+
+@keyframes tg-rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes tg-slide { from { opacity: 0; transform: translateX(32px); } }
+@keyframes tg-fade { from { opacity: 0; } }
+@keyframes tg-pop { from { opacity: 0; transform: scale(0.5); } }
+@keyframes tg-press { 50% { transform: scale(0.9); } }
+@keyframes tg-knob { from { transform: none; } }
+@keyframes tg-sheet { from { opacity: 0; transform: translateX(-60px) rotate(-9deg); } }
+@keyframes tg-invoice { from { opacity: 0; transform: translateX(-90px) rotate(-4deg); } }
+@keyframes tg-touch { 50% { transform: scale(0.92); } }
+@keyframes tg-ring { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes tg-cursor {
+  0% { opacity: 0; transform: translate(40px, 180px); }
+  45%, 85% { opacity: 1; transform: none; }
+  52% { opacity: 1; transform: scale(0.85); }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes tg-grow { from { transform: scaleX(0); } }
+@keyframes tg-move { from { transform: translateX(calc(-100% - 20px)); } }

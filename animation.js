@@ -26,6 +26,21 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 
+  /* --- Scenes: each one plays once, when it comes into view ---
+     Without this, or with reduced motion, they simply show finished. */
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('ready');
+    var player = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('play');
+        player.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -25% 0px' });
+    document.querySelectorAll('[data-play]').forEach(function (el) { player.observe(el); });
+  }
+
+
   /* --- Services list: move the lit filament --- */
   var saysRows = document.querySelectorAll('.says-row');
   function lightRow(row) {
