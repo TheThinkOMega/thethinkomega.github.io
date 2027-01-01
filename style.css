@@ -1664,30 +1664,24 @@ h2 + .lead-text {
 }
 
 
-/* --- Form Success Message --- */
-.form-success {
-  display: none;
-  text-align: left;
-  padding: 40px 0;
+/* --- Contact form: what to do next --- */
+.form-next {
+  /* visibility, not display, so screen readers announce it when it appears */
+  visibility: hidden;
+  margin-top: 24px;
 }
 
-.form-success.show {
-  display: block;
+.form-next.show {
+  visibility: visible;
 }
 
-.form-success svg {
-  width: 56px;
-  height: 56px;
-  color: var(--primary);
-  margin-bottom: 16px;
-}
-
-.form-success h3 {
+.form-next h3 {
+  font-size: var(--text-xl);
   margin-bottom: 8px;
 }
 
-.form-success p {
-  color: var(--text-light);
+.form-next a {
+  color: var(--primary-ink);
 }
 
 

@@ -105,32 +105,23 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
 
-  /* --- CTA Form Handler --- */
-  var ctaForm = document.querySelector('.cta-form form');
-  if (ctaForm) {
-    ctaForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var formEl = this;
-      var successEl = formEl.closest('.cta-form').querySelector('.form-success')
-        || formEl.parentElement.querySelector('.form-success');
-      if (successEl) {
-        formEl.style.display = 'none';
-        successEl.classList.add('show');
-      }
-    });
-  }
-
+  /* --- Contact form: hand the message to the visitor's email app ---
+     There is no server, so nothing is sent until they press send there. The form
+     stays filled in, in case no email app opens. */
   var contactForm = document.querySelector('.contact-form form');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var formEl = this;
-      var successEl = formEl.closest('.contact-form').querySelector('.form-success')
-        || formEl.parentElement.querySelector('.form-success');
-      if (successEl) {
-        formEl.style.display = 'none';
-        successEl.classList.add('show');
-      }
+      var value = function (name) { return contactForm.elements[name].value.trim(); };
+      var service = contactForm.elements.service;
+      var lines = ['Name: ' + value('name'), 'Email: ' + value('email')];
+      if (value('company')) lines.push('Company: ' + value('company'));
+      if (service.value) lines.push('Service: ' + service.options[service.selectedIndex].text);
+      lines.push('', value('message'));
+      window.location.href = 'mailto:contact@thethinkomega.com' +
+        '?subject=' + encodeURIComponent('Project enquiry from ' + value('name')) +
+        '&body=' + encodeURIComponent(lines.join('\n').replace(/\r?\n/g, '\r\n'));
+      document.querySelector('.form-next').classList.add('show');
     });
   }
 
