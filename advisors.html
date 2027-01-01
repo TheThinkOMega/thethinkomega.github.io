@@ -3,21 +3,40 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>ThinkOMega - Board of Advisors</title>
+    <title>Board of Advisors — ThinkOMega</title>
+    <meta name="description" content="Meet the advisors who guide ThinkOMega on cloud, databases, sales and marketing.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Link previews -->
+  <link rel="canonical" href="https://thethinkomega.com/advisors.html">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ThinkOMega">
+  <meta property="og:url" content="https://thethinkomega.com/advisors.html">
+  <meta property="og:title" content="Board of Advisors — ThinkOMega">
+  <meta property="og:description" content="Meet the advisors who guide ThinkOMega on cloud, databases, sales and marketing.">
+  <meta property="og:image" content="https://thethinkomega.com/images/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ThinkOMega. Intelligent software for growing businesses.">
+  <meta name="twitter:card" content="summary_large_image">
+
     <!-- Normalize CSS -->
     <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css'>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts (JetBrains Mono) -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <!-- Communal CSS -->
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=10">
     <!-- Favicon -->
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <style>
-        span {
-            color: #ff5055;
+        h3 span {
+            color: var(--primary-ink);
+        }
+
+        .board-of-advisors {
+            margin-top: 75px;
         }
     </style>
 </head>
@@ -27,14 +46,11 @@
     <div class="landing-page">
         <!-- Header -->
         <header>
-            <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+            <nav class="navbar navbar-expand-lg navbar-light fixed-top">
                 <div class="container">
-                    <a class="navbar-brand d-flex align-items-center" href="index.html">
-                        <img src="images/LOGO.png" alt="ThinkOMega Logo" width="50" height="50"
-                            class="d-inline-block align-text-top">
-                        <div class="logotext ms-2">
-                            <h1 class="mb-0" style="font-size:1.5rem;">Think<b>OMega</b><sup class="reg-mark">&reg;</sup></h1>
-                        </div>
+                    <a class="navbar-brand" href="index.html">
+                        <img src="images/logo-mark.png" alt="" width="96" height="160">
+                        <span class="brand-text"><b>Think</b><span class="brand-accent">OMega</span><sup class="reg-mark">&reg;</sup></span>
                     </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,7 +71,7 @@
                                 <a class="nav-link active" href="advisors.html">Advisors</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link btn-get-started" href="#">Contact Us</a>
+                                <a class="nav-link nav-cta" href="contact.html">Contact Us</a>
                             </li>
                         </ul>
                     </div>
@@ -67,16 +83,16 @@
         <!-- Board of Advisors Section -->
         <div class="board-of-advisors py-5">
             <div class="container">
-                <div class="text-center mb-5">
-                    <h2>Board of Advisors</h2>
+                <div class="mb-5">
+                    <h1>Board of Advisors</h1>
                     <p class="lead">Meet the experts guiding us toward innovation and excellence.</p>
                 </div>
 
                 <!-- Advisor 1 -->
                 <div class="advisor row align-items-center mb-5">
                     <div class="col-lg-4 col-md-5 mb-4 mb-md-0">
-                        <div class="advisor-image text-center">
-                            <img src="images/hari.jpg" alt="Venkat Panjani" class="img-fluid rounded-circle"
+                        <div class="advisor-image">
+                            <img loading="lazy" src="images/team/hari.webp" alt="Venkat Panjani" class="img-fluid rounded-circle"
                                 style="width: 250px; height: 250px; object-fit: cover;">
                         </div>
                     </div>
@@ -101,14 +117,14 @@
                 </div>
 
                 <!-- Advisor 2 -->
-                <div class="advisor row align-items-center mb-5 reverse">
-                    <div class="col-lg-4 col-md-5 mb-4 mb-md-0 order-md-2">
-                        <div class="advisor-image text-center">
-                            <img src="images/venu.jpeg" alt="Venu Chitvel" class="img-fluid rounded-circle"
+                <div class="advisor row align-items-center mb-5">
+                    <div class="col-lg-4 col-md-5 mb-4 mb-md-0">
+                        <div class="advisor-image">
+                            <img loading="lazy" src="images/team/venu.webp" alt="Venu Chitvel" class="img-fluid rounded-circle"
                                 style="width: 250px; height: 250px; object-fit: cover;">
                         </div>
                     </div>
-                    <div class="col-lg-8 col-md-7 order-md-1">
+                    <div class="col-lg-8 col-md-7">
                         <div class="advisor-content">
                             <h3>Venu <span>Chitvel</span></h3>
                             <p>Venu Chitvel is an experienced <span>Database Architect</span> with a diverse career
@@ -127,8 +143,8 @@
                 <!-- Advisor 3 -->
                 <div class="advisor row align-items-center mb-5">
                     <div class="col-lg-4 col-md-5 mb-4 mb-md-0">
-                        <div class="advisor-image text-center">
-                            <img src="images/rajesh.jpeg" alt="Rajesh Rebbapragada" class="img-fluid rounded-circle"
+                        <div class="advisor-image">
+                            <img loading="lazy" src="images/team/rajesh.webp" alt="Rajesh Rebbapragada" class="img-fluid rounded-circle"
                                 style="width: 250px; height: 250px; object-fit: cover;">
                         </div>
                     </div>
