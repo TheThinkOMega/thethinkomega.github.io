@@ -169,7 +169,8 @@
   height: 28px;
 }
 
-.tg-feature-card h3 {
+.tg-feature-card h3,
+.tg-feature-card h4 {
   font-size: var(--text-xl);
   font-weight: 700;
   margin-bottom: 10px;
@@ -182,6 +183,24 @@
   line-height: 1.7;
   margin: 0;
   flex-grow: 1;
+}
+
+.tg-note {
+  max-width: 720px;
+  margin-top: 48px;
+}
+
+.tg-note h3,
+.tg-soon h3 {
+  margin-bottom: 12px;
+}
+
+.tg-note li {
+  margin-bottom: 8px;
+}
+
+.tg-soon {
+  margin: 72px 0 32px;
 }
 
 /* Featured feature cards with images */
