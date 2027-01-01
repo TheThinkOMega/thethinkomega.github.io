@@ -80,6 +80,17 @@
 }
 
 
+/* --- Promo Video --- */
+.tg-promo {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+}
+
+
 /* --- About Section: Profile Cards --- */
 .tg-about-visual {
   display: flex;
