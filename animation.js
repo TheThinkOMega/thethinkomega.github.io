@@ -11,8 +11,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
     }, {
-      threshold: 0.15,
-      rootMargin: '0px 0px -40px 0px'
+      // Any sliver counts: a block taller than the screen can never be 15% visible.
+      threshold: 0,
+      rootMargin: '0px 0px 80px 0px'
     });
 
     animatedEls.forEach(function (el) {
@@ -22,6 +23,26 @@ document.addEventListener('DOMContentLoaded', function () {
     animatedEls.forEach(function (el) {
       el.classList.add('visible');
     });
+  }
+
+
+  /* --- Services list: move the lit filament --- */
+  var saysRows = document.querySelectorAll('.says-row');
+  function lightRow(row) {
+    saysRows.forEach(function (r) { r.classList.toggle('lit', r === row); });
+  }
+  saysRows.forEach(function (row) {
+    row.addEventListener('mouseenter', function () { lightRow(row); });
+    row.addEventListener('focus', function () { lightRow(row); });
+  });
+  // Touch has no hover: light whichever row crosses the middle of the screen.
+  if (saysRows.length && 'IntersectionObserver' in window && window.matchMedia('(hover: none)').matches) {
+    var saysObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) lightRow(entry.target);
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    saysRows.forEach(function (row) { saysObserver.observe(row); });
   }
 
 

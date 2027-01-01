@@ -10,11 +10,19 @@
   <meta name="keywords"
     content="ThinkOMega, custom software development, AI solutions, cloud infrastructure, web development, mobile apps, IT consultation">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="ThinkOMega — Intelligent Software for Growing Businesses">
-  <meta property="og:description" content="Custom software, AI solutions, and cloud infrastructure for businesses ready to scale.">
+  <!-- Link previews -->
+  <link rel="canonical" href="https://thethinkomega.com/">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://thethinkomega.com">
+  <meta property="og:site_name" content="ThinkOMega">
+  <meta property="og:url" content="https://thethinkomega.com/">
+  <meta property="og:title" content="ThinkOMega — Intelligent Software for Growing Businesses">
+  <meta property="og:description" content="ThinkOMega builds custom software, AI solutions, and cloud infrastructure for businesses ready to scale. From concept to launch, we deliver technology that drives real results.">
+  <meta property="og:image" content="https://thethinkomega.com/images/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ThinkOMega. Intelligent software for growing businesses.">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,11 +32,9 @@
   <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=10">
 
   <!-- Favicon -->
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
@@ -40,7 +46,7 @@
   <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
       <a class="navbar-brand" href="index.html">
-        <img src="images/LOGO.png" alt="ThinkOMega" width="40" height="40">
+        <img src="images/logo-mark.png" alt="" width="96" height="160">
         <span class="brand-text"><b>Think</b><span class="brand-accent">OMega</span><sup class="reg-mark">&reg;</sup></span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
@@ -82,7 +88,7 @@
           <div class="col-lg-5 d-none d-lg-block">
             <div class="hero-visual fade-in">
               <div class="hero-graphic">
-                <span class="logo-wrap"><img src="images/LOGO.png" alt="ThinkOMega registered logo"><span class="logo-reg" aria-hidden="true">&reg;</span></span>
+                <span class="logo-wrap"><img src="images/logo-hero.webp" width="800" height="800" fetchpriority="high" alt="ThinkOMega registered logo"><span class="logo-reg" aria-hidden="true">&reg;</span></span>
               </div>
             </div>
           </div>
@@ -129,14 +135,14 @@
       <div class="container">
         <p class="clients-heading">Trusted by businesses across industries</p>
         <div class="clients-logos">
-          <div class="client-logo">
-            <img src="images/clients/physiomax.png" alt="PhysioMax">
+          <div class="client-logo" style="--logo-w: 134px">
+            <img src="images/clients/physiomax.webp" width="400" height="179" alt="PhysioMax">
           </div>
-          <div class="client-logo">
-            <img src="images/clients/bestrongthegym.avif" alt="Be Strong The Gym">
+          <div class="client-logo" style="--logo-w: 148px">
+            <img src="images/clients/tatamd-cropped.png" alt="Tata Medical and Diagnostics">
           </div>
-          <div class="client-logo">
-            <img src="images/clients/tatamedicalanddiagnostics_logo.jpeg" alt="Tata Medical and Diagnostics">
+          <div class="client-logo client-logo--dark" style="--logo-w: 108px">
+            <img src="images/clients/bestrongthegym-cropped.avif" alt="Be Strong The Gym">
           </div>
         </div>
       </div>
@@ -144,71 +150,87 @@
 
 
     <!-- ===== Services ===== -->
-    <section class="section-alt" id="services">
+    <section class="section-dark says" id="services">
       <div class="container">
-        <div class="section-header fade-up">
-          <span class="label">What We Do</span>
-          <h2>Services Built Around Your Goals</h2>
-          <p>We focus on what moves your business forward — from custom software to cloud-scale infrastructure.</p>
+        <div class="says-header fade-up">
+          <h2>Which of these have you said lately?</h2>
+          <p>Each one is a job we take on. Pick yours.</p>
         </div>
 
-        <div class="row g-4 stagger">
-
-          <div class="col-md-6 col-lg-4">
-            <div class="service-card">
-              <div class="icon-wrap"><i data-lucide="code-2"></i></div>
-              <h3>Custom Software</h3>
-              <p>Bespoke applications designed around your unique workflows and business processes.</p>
-              <a href="services.html#custom-software" class="card-link">Learn more <i data-lucide="arrow-right"></i></a>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="service-card">
-              <div class="icon-wrap"><i data-lucide="brain-circuit"></i></div>
-              <h3>AI &amp; Machine Learning</h3>
-              <p>Intelligent automation and predictive analytics that unlock new business value.</p>
-              <a href="services.html#ai-ml" class="card-link">Learn more <i data-lucide="arrow-right"></i></a>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="service-card">
-              <div class="icon-wrap"><i data-lucide="smartphone"></i></div>
-              <h3>Web &amp; Mobile Apps</h3>
-              <p>High-performance applications that look great and work seamlessly across every device.</p>
-              <a href="services.html#web-mobile" class="card-link">Learn more <i data-lucide="arrow-right"></i></a>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="service-card">
-              <div class="icon-wrap"><i data-lucide="cloud"></i></div>
-              <h3>Cloud Solutions</h3>
-              <p>Scalable, secure cloud architecture with migration, management, and disaster recovery.</p>
-              <a href="services.html#cloud" class="card-link">Learn more <i data-lucide="arrow-right"></i></a>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="service-card">
-              <div class="icon-wrap"><i data-lucide="flask-conical"></i></div>
-              <h3>Research &amp; Development</h3>
-              <p>Innovation-driven exploration of emerging technologies to keep you ahead.</p>
-              <a href="services.html#rnd" class="card-link">Learn more <i data-lucide="arrow-right"></i></a>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="service-card">
-              <div class="icon-wrap"><i data-lucide="message-circle"></i></div>
-              <h3>IT Consultation</h3>
-              <p>Expert guidance to align your technology strategy with your business goals.</p>
-              <a href="services.html#consultation" class="card-link">Learn more <i data-lucide="arrow-right"></i></a>
-            </div>
-          </div>
-
-        </div>
+        <ul class="says-list">
+          <li>
+            <a href="services.html#custom-software" class="says-row lit">
+              <svg class="filament" viewBox="0 0 120 56" fill="none" aria-hidden="true">
+                <path class="filament-on" pathLength="1" d="M0 6H26C38 6 24 14 24 29C24 41 31 48 40 48C54 48 66 34 66 22C66 15 64 12 60 12C56 12 54 15 54 22C54 34 66 48 80 48C89 48 96 41 96 29C96 14 82 6 94 6H120"/>
+              </svg>
+              <p class="says-quote">&ldquo;Half the business runs on one spreadsheet.&rdquo;</p>
+              <div class="says-answer">
+                <h3>Custom Software</h3>
+                <p>Applications designed around your workflows and how your team already works.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="services.html#ai-ml" class="says-row">
+              <svg class="filament" viewBox="0 0 120 56" fill="none" aria-hidden="true">
+                <path class="filament-on" pathLength="1" d="M0 6H26C38 6 24 14 24 29C24 41 31 48 40 48C54 48 66 34 66 22C66 15 64 12 60 12C56 12 54 15 54 22C54 34 66 48 80 48C89 48 96 41 96 29C96 14 82 6 94 6H120"/>
+              </svg>
+              <p class="says-quote">&ldquo;We have years of data and we still guess.&rdquo;</p>
+              <div class="says-answer">
+                <h3>AI &amp; Machine Learning</h3>
+                <p>Predictive analytics and automation built on the data you already hold.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="services.html#web-mobile" class="says-row">
+              <svg class="filament" viewBox="0 0 120 56" fill="none" aria-hidden="true">
+                <path class="filament-on" pathLength="1" d="M0 6H26C38 6 24 14 24 29C24 41 31 48 40 48C54 48 66 34 66 22C66 15 64 12 60 12C56 12 54 15 54 22C54 34 66 48 80 48C89 48 96 41 96 29C96 14 82 6 94 6H120"/>
+              </svg>
+              <p class="says-quote">&ldquo;Our site falls apart on a phone.&rdquo;</p>
+              <div class="says-answer">
+                <h3>Web &amp; Mobile Apps</h3>
+                <p>Fast applications that work properly on every device.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="services.html#cloud" class="says-row">
+              <svg class="filament" viewBox="0 0 120 56" fill="none" aria-hidden="true">
+                <path class="filament-on" pathLength="1" d="M0 6H26C38 6 24 14 24 29C24 41 31 48 40 48C54 48 66 34 66 22C66 15 64 12 60 12C56 12 54 15 54 22C54 34 66 48 80 48C89 48 96 41 96 29C96 14 82 6 94 6H120"/>
+              </svg>
+              <p class="says-quote">&ldquo;If that server dies, so do we.&rdquo;</p>
+              <div class="says-answer">
+                <h3>Cloud Solutions</h3>
+                <p>Secure cloud architecture, with migration, management and disaster recovery.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="services.html#rnd" class="says-row">
+              <svg class="filament" viewBox="0 0 120 56" fill="none" aria-hidden="true">
+                <path class="filament-on" pathLength="1" d="M0 6H26C38 6 24 14 24 29C24 41 31 48 40 48C54 48 66 34 66 22C66 15 64 12 60 12C56 12 54 15 54 22C54 34 66 48 80 48C89 48 96 41 96 29C96 14 82 6 94 6H120"/>
+              </svg>
+              <p class="says-quote">&ldquo;Can this even be built?&rdquo;</p>
+              <div class="says-answer">
+                <h3>Research &amp; Development</h3>
+                <p>Hands-on exploration of new technology, before you commit to it.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="services.html#consultation" class="says-row">
+              <svg class="filament" viewBox="0 0 120 56" fill="none" aria-hidden="true">
+                <path class="filament-on" pathLength="1" d="M0 6H26C38 6 24 14 24 29C24 41 31 48 40 48C54 48 66 34 66 22C66 15 64 12 60 12C56 12 54 15 54 22C54 34 66 48 80 48C89 48 96 41 96 29C96 14 82 6 94 6H120"/>
+              </svg>
+              <p class="says-quote">&ldquo;Three vendors, three different answers.&rdquo;</p>
+              <div class="says-answer">
+                <h3>IT Consultation</h3>
+                <p>Expert guidance to line your technology up with your business goals.</p>
+              </div>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -226,11 +248,7 @@
 
           <div class="col-lg-4">
             <a href="thinkgym.html" class="case-card d-block">
-              <div class="case-card-img d-flex align-items-center justify-content-center"
-                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                <img src="images/thinkgym/logo.webp" alt="ThinkGym"
-                  style="width:80px; height:80px; object-fit:contain; border-radius:16px;">
-              </div>
+              <img loading="lazy" src="images/thinkgym/dashboard-tile.webp" width="1100" height="734" alt="ThinkGym admin dashboard" class="case-card-img">
               <div class="case-card-body">
                 <span class="case-card-tag">Fitness &amp; Wellness</span>
                 <h3>ThinkGym</h3>
@@ -246,10 +264,7 @@
 
           <div class="col-lg-4">
             <div class="case-card">
-              <div class="case-card-img d-flex align-items-center justify-content-center"
-                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                <i data-lucide="cloud" style="width:64px;height:64px;color:#fff;"></i>
-              </div>
+              <img loading="lazy" src="images/stock/cloud-migration.webp" width="1100" height="617" alt="Server racks wired with network cables" class="case-card-img">
               <div class="case-card-body">
                 <span class="case-card-tag">Enterprise</span>
                 <h3>Cloud Infrastructure Migration</h3>
@@ -265,10 +280,7 @@
 
           <div class="col-lg-4">
             <div class="case-card">
-              <div class="case-card-img d-flex align-items-center justify-content-center"
-                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                <i data-lucide="brain-circuit" style="width:64px;height:64px;color:#fff;"></i>
-              </div>
+              <img loading="lazy" src="images/stock/ai-analytics.webp" width="1100" height="733" alt="Screen of analytics charts" class="case-card-img">
               <div class="case-card-body">
                 <span class="case-card-tag">AI / Analytics</span>
                 <h3>AI-Powered Business Analytics</h3>
@@ -284,7 +296,7 @@
 
         </div>
 
-        <div class="text-center mt-5 fade-up">
+        <div class="mt-5 fade-up">
           <a href="work.html" class="btn-secondary-custom">View All Case Studies</a>
         </div>
       </div>
@@ -306,7 +318,6 @@
               <div class="step-number">1</div>
               <h3>Discover</h3>
               <p>We learn your goals, challenges, and requirements through stakeholder interviews.</p>
-              <div class="process-connector d-none d-lg-block"></div>
             </div>
           </div>
           <div class="col-6 col-lg-3">
@@ -314,7 +325,6 @@
               <div class="step-number">2</div>
               <h3>Design</h3>
               <p>We architect solutions and create prototypes aligned with your vision.</p>
-              <div class="process-connector d-none d-lg-block"></div>
             </div>
           </div>
           <div class="col-6 col-lg-3">
@@ -322,7 +332,6 @@
               <div class="step-number">3</div>
               <h3>Build</h3>
               <p>We develop with agile sprints, regular demos, and continuous feedback.</p>
-              <div class="process-connector d-none d-lg-block"></div>
             </div>
           </div>
           <div class="col-6 col-lg-3">
@@ -334,7 +343,7 @@
           </div>
         </div>
 
-        <div class="text-center mt-4 fade-up">
+        <div class="mt-4 fade-up">
           <a href="process.html" class="btn-secondary-custom btn-sm">Learn More About Our Process</a>
         </div>
       </div>
@@ -347,9 +356,9 @@
         <div class="cta-content fade-up">
           <h2>Have an Idea? Let's Build It Together.</h2>
           <p>Tell us about your project and we'll get back to you within 24 hours.</p>
-          <div class="btn-group justify-content-center mt-4">
+          <div class="btn-group mt-4">
             <a href="mailto:contact@thethinkomega.com" class="btn-white">Email Us</a>
-            <a href="contact.html" class="btn-dark" style="border-color: rgba(255,255,255,0.3);">Contact Page</a>
+            <a href="contact.html" class="btn-dark btn-outline">Contact Page</a>
           </div>
         </div>
       </div>
@@ -397,7 +406,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 ThinkOMega IT Solutions Pvt Ltd. All rights reserved. &nbsp;&middot;&nbsp; <a href="privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a></p>
+        <p>&copy; 2026 ThinkOMega IT Solutions Pvt Ltd. All rights reserved. &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy Policy</a></p>
         <p class="tm-notice">ThinkOMega&reg; and the ThinkOMega logo are registered trademarks of ThinkOMega IT Solutions Pvt Ltd.</p>
       </div>
     </div>
@@ -406,8 +415,7 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="animation.js"></script>
-  <script>lucide.createIcons();</script>
+  <script src="animation.js?v=3"></script>
 </body>
 
 </html>
