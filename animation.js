@@ -46,6 +46,37 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 
+  /* --- Gentle section settle ---
+     When a wheel scroll comes to rest just short of the next section, finish the
+     move. Only ever in the direction of travel, and only across the empty padding
+     between sections, so nothing being read moves. Keyboard, touch and scrollbar
+     are left alone, and any new wheel movement cancels the glide. */
+  var settleOn = window.matchMedia('(min-width: 992px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+  var sections = document.querySelectorAll('main > section:not(.trust-strip):not(.clients-strip)');
+  var SETTLE_RANGE = 90; // px; section padding is 72-100px
+  var wheelDir = 0;
+  var settleTimer;
+  window.addEventListener('wheel', function (e) {
+    wheelDir = e.ctrlKey ? 0 : Math.sign(e.deltaY);
+  }, { passive: true });
+  window.addEventListener('scroll', function () {
+    clearTimeout(settleTimer);
+    if (!wheelDir || !settleOn.matches) return;
+    settleTimer = setTimeout(function () {
+      var dir = wheelDir;
+      wheelDir = 0;
+      var offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      for (var i = 0; i < sections.length; i++) {
+        var ahead = (sections[i].getBoundingClientRect().top - offset) * dir;
+        if (ahead > 1 && ahead <= SETTLE_RANGE) {
+          window.scrollBy({ top: ahead * dir, behavior: 'smooth' });
+          return;
+        }
+      }
+    }, 160);
+  }, { passive: true });
+
+
   /* --- Navbar Scroll Effect --- */
   var navbar = document.querySelector('.navbar');
   if (navbar) {
